@@ -1225,4 +1225,10 @@ config MACSMC_POWER
 
 	  Say Y or M here if you have an Apple Silicon based Mac.
 
+config BATTERY_H7000_FG
+	tristate "H7000 read-only PM660 fuel gauge"
+	depends on OF && MFD_SPMI_PMIC && REGMAP
+	help
+	  Read the state of charge, temperature, voltage and current on H7000.
+
 endif # POWER_SUPPLY

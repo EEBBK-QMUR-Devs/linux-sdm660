@@ -528,6 +528,14 @@ config BACKLIGHT_LED
 	help
 	  If you have a LCD backlight adjustable by LED class driver, say Y
 	  to enable this driver.
+	  
+config BACKLIGHT_H7000
+	tristate "EEBBK H7000 active-low PWM backlight"
+	depends on OF && GPIOLIB && PWM
+	help
+	  Control the EEBBK S5 backlight via PM660L PWM4 and its enable
+	  GPIO. The active-low mapping is specific to the H7000 board.
+  
 
 endif # BACKLIGHT_CLASS_DEVICE
 
